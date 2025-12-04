@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 32px;
+        }
+        .cart-container {
+            border: 1px solid #ccc;
+            padding: 16px;
+            border-radius: 8px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5em;
+        }
+        .total {
+            font-weight: bold;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #ccc;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 16px;
+            border-left: 3px solid #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Shopping Cart</h1>
+    <pre id="output"></pre>
+
+    <script>
+        class Product {
+            constructor(name, price) {
+                this.name = name;
+                this.price = price;
+            }
+        }
+
+        class Cart {
+            constructor() {
+                this.items = [];
+            }
+
+            addProduct(product, quantity) {
+                const existingItem = this.items.find(item => item.product.name === product.name);
+                if (existingItem) {
+                    existingItem.quantity += quantity;
+                } else {
+                    this.items.push({ product, quantity });
+                }
+            }
+
+            
+            removeProduct(productName) {
+                this.items = this.items.filter(item => item.product.name !== productName);
+            }
+
+            
+            getTotal() {
+                let total = this.items.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+                
+                if (total > 100) {
+                    return "Free Shipping";
+                } else {
+                    const currencySymbol = '₦'; 
+                    return `${currencySymbol}${total.toFixed(2)}`;
+                }
+            }
+        }
+
+        
+        const product1 = new Product('Laptop', 85);
+        const product2 = new Product('Mouse', 15);
+        const product3 = new Product('Keyboard', 25);
+
+        
+        const myCart = new Cart();
+
+        
+        myCart.addProduct(product1, 1);
+        myCart.addProduct(product2, 1);
+        myCart.addProduct(product3, 2);
+
+        
+        const outputElement = document.getElementById('output');
+        let outputText = '... Shopping Cart Demo ...\n';
+
+        // Display initial cart
+        outputText += 'Initial Cart:\n';
+        myCart.items.forEach(item => {
+            outputText += `- ${item.product.name} (x${item.quantity}) - ₦${item.product.price * item.quantity}\n`;
+        });
+        outputText += `\nTotal: ${myCart.getTotal()}\n\n`;
+
+        // Add more products to push total over N100
+        outputText += '... Adding more products ...\n';
+        myCart.addProduct(product1, 1);
+        outputText += 'Added another Laptop.\n';
+
+        outputText += 'Updated Cart:\n';
+        myCart.items.forEach(item => {
+            outputText += `- ${item.product.name} (x${item.quantity}) - ₦${item.product.price * item.quantity}\n`;
+        });
+        outputText += `\nTotal: ${myCart.getTotal()}\n\n`;
+
+        // Remove a product
+        outputText += '... Removing Keyboard ...\n';
+        myCart.removeProduct('Keyboard');
+        outputText += 'Removed Keyboard from cart.\n';
+
+        outputText += 'Updated Cart:\n';
+        myCart.items.forEach(item => {
+            outputText += `- ${item.product.name} (x${item.quantity}) - ₦${item.product.price * item.quantity}\n`;
+        });
+        outputText += `\nTotal: ${myCart.getTotal()}\n`;
+
+        outputElement.textContent = outputText;
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visit Counter with Reset</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 730px;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background: white;
+            padding: 32px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        p {
+            font-size: 24px;
+            color: #555;
+        }
+        #resetBtn {
+            margin-top: 16px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Visit Counter</h1>
+        <p id="visitCountDisplay"></p>
+        <p id="firstVisitDisplay"></p>
+        <button id="resetBtn">Reset Counter</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const visitCountDisplay = document.getElementById('visitCountDisplay');
+            const firstVisitDisplay = document.getElementById('firstVisitDisplay');
+            const resetBtn = document.getElementById('resetBtn');
+
+            
+            let visitCount = localStorage.getItem('visitCount');
+            let firstVisitDate = localStorage.getItem('firstVisitDate');
+
+            
+            if (!firstVisitDate) {
+                
+                firstVisitDate = new Date().toLocaleString();
+                localStorage.setItem('firstVisitDate', firstVisitDate);
+            }
+
+            
+            if (visitCount) {
+                
+                visitCount = parseInt(visitCount) + 1;
+            } else {
+                
+                visitCount = 1;
+            }
+
+            localStorage.setItem('visitCount', visitCount);
+
+            
+            visitCountDisplay.textContent = `You have visited this page ${visitCount} time(s).`;
+            firstVisitDisplay.textContent = `Your first visit was on: ${firstVisitDate}`;
+
+                resetBtn.addEventListener('click', () => {
+                localStorage.removeItem('visitCount');
+                localStorage.removeItem('firstVisitDate');
+
+                
+                location.reload();
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Report Card</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 32px;
+        }
+        .report-card {
+            border: 1px solid #ccc;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+        }
+        .passed {
+            color: green;
+        }
+        .failed {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Student Report Card</h1>
+    <div id="reportCards"></div>
+
+    <script>
+        // Define the Student class
+        class Student {
+            constructor(name, age, grades) {
+                this.name = name;
+                this.age = age;
+                this.grades = grades;
+            }
+
+            // Method to calculate the average grade
+            calculateAverage() {
+                if (this.grades.length === 0) {
+                    return 0;
+                }
+                const sum = this.grades.reduce((total, grade) => total + grade, 0);
+                return sum / this.grades.length;
+            }
+
+            // Method to get the student's details, including pass/fail status
+            getDetails() {
+                const average = this.calculateAverage();
+                let status = (average >= 50) ? "✅ Passed" : "❌ Failed";
+                let statusClass = (average >= 50) ? "passed" : "failed";
+
+                return `
+                    <div class="report-card">
+                        <h3>Student: ${this.name}</h3>
+                        <p>Age: ${this.age}</p>
+                        <p>Average Grade: ${average.toFixed(2)}</p>
+                        <p class="${statusClass}">Status: ${status}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Create two Student objects
+        const student1 = new Student('Olufemi', 16, [85, 92, 78, 65, 90]);
+        const student2 = new Student('George', 17, [45, 30, 60, 25, 40]);
+
+        // Get the report card details and display them
+        const reportCardsDiv = document.getElementById('reportCards');
+        reportCardsDiv.innerHTML += student1.getDetails();
+        reportCardsDiv.innerHTML += student2.getDetails();
+    </script>
+
+</body>
+</html>

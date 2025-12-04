@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persistent Notes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2em;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f4f4f4;
+        }
+        #noteTextarea {
+            width: 80%;
+            height: 200px;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .buttons-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .buttons-container button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+        }
+        #saveBtn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        #loadBtn {
+            background-color: #008CBA;
+            color: white;
+        }
+        #statusMessage {
+            margin-top: 10px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Persistent Notes App</h1>
+    <textarea id="noteTextarea" placeholder="Type your note here..."></textarea>
+    <div class="buttons-container">
+        <button id="saveBtn">Save Note</button>
+        <button id="loadBtn">Load Note</button>
+    </div>
+    <div id="statusMessage"></div>
+
+    <script>
+        const noteTextarea = document.getElementById('noteTextarea');
+        const saveBtn = document.getElementById('saveBtn');
+        const loadBtn = document.getElementById('loadBtn');
+        const statusMessage = document.getElementById('statusMessage');
+
+        const STORAGE_KEY = 'persistentNote';
+
+        
+        saveBtn.addEventListener('click', function() {
+            const noteData = {
+                text: noteTextarea.value,
+                savedAt: new Date().toLocaleString() 
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(noteData));
+            statusMessage.textContent = `Note saved at: ${noteData.savedAt}`;
+        });
+
+        
+        loadBtn.addEventListener('click', function() {
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            if (storedData) {
+                const noteData = JSON.parse(storedData);
+                noteTextarea.value = noteData.text;
+                statusMessage.textContent = `Note loaded from: ${noteData.savedAt}`;
+            } else {
+                statusMessage.textContent = 'No saved note found.';
+                noteTextarea.value = '';
+            }
+        });
+    </script>
+
+</body>
+</html>

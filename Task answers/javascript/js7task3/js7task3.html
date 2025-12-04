@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Inheritance</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2em;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 1em;
+            border-left: 3px solid #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Vehicle Inheritance</h1>
+    <p>Output from the console is also displayed below:</p>
+    <pre id="output"></pre>
+
+    <script>
+        class Vehicle {
+            constructor(brand, model, year) {
+                this.brand = brand;
+                this.model = model;
+                this.year = year;
+            }
+
+            
+            getInfo() {
+                return `Vehicle: ${this.brand} ${this.model} (${this.year})`;
+            }
+
+            
+            isOld() {
+                const currentYear = new Date().getFullYear();
+                return (currentYear - this.year) > 10;
+            }
+        }
+
+        
+        class Car extends Vehicle {
+            constructor(brand, model, year, fuelType) {
+                super(brand, model, year);
+                this.fuelType = fuelType;
+            }
+
+            
+            getInfo() {
+                
+                return `${super.getInfo()}, Fuel: ${this.fuelType}`;
+            }
+        }
+
+        
+        const vehicle = new Vehicle('Tesla', 'MT-07', 2018);
+        const car = new Car('Honda', 'Civic', 2022, 'Petrol');
+        const oldCar = new Car('Toyota', 'Corolla', 2010, 'Petrol');
+
+        
+        const outputElement = document.getElementById('output');
+        let outputText = '';
+
+        // Function to append text to both pre tag and console
+        function log(message) {
+            outputText += message + '\n';
+            console.log(message);
+        }
+
+        // Demonstrate Vehicle class
+        log('--- Vehicle Details ---');
+        log(vehicle.getInfo());
+        log(`Is the vehicle more than 10 years old? ${vehicle.isOld()}`);
+        
+        // Demonstrate Car class
+        log('\n... Car Details ...');
+        log(car.getInfo());
+        log(`Is the car more than 10 years old? ${car.isOld()}`);
+
+        // Demonstrate the isOld() challenge with an old car
+        log('\n... Old Car Details ...');
+        log(oldCar.getInfo());
+        log(`Is the old car more than 10 years old? ${oldCar.isOld()}`);
+
+        outputElement.textContent = outputText;
+    </script>
+
+</body>
+</html>

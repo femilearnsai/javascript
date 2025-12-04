@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Counter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2em;
+        }
+        textarea {
+            width: 90%;
+            height: 150px;
+            padding: 10px;
+            font-size: 1em;
+        }
+        .counter {
+            margin-top: 10px;
+            font-size: 1.2em;
+        }
+        .warning {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Live Word and Character Counter</h1>
+    <textarea id="myTextarea" placeholder="Start typing here..."></textarea>
+    <div class="counter">
+        <span id="wordCount">0</span> words and 
+        <span id="charCount">0</span> characters.
+    </div>
+
+    <script>
+        // Get the textarea and counter elements
+        const myTextarea = document.getElementById('myTextarea');
+        const wordCountSpan = document.getElementById('wordCount');
+        const charCountSpan = document.getElementById('charCount');
+
+        // Add an 'input' event listener to the textarea
+        myTextarea.addEventListener('input', function() {
+            
+            const text = myTextarea.value;
+            
+            const charCount = text.length;
+        
+            const words = text.trim().split(/\s+/).filter(word => word.length > 0);
+            const wordCount = words.length;
+
+            // Update the display
+            charCountSpan.textContent = charCount;
+            wordCountSpan.textContent = wordCount;
+
+            // Challenge: Add 'warning' class if character count exceeds 200
+            if (charCount > 200) {
+                charCountSpan.classList.add('warning');
+            } else {
+                charCountSpan.classList.remove('warning');
+            }
+        });
+    </script>
+
+</body>
+</html>

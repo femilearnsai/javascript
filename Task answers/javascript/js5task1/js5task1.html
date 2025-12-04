@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Changer</title>
+</head>
+<body>
+    <div id="box" style="background-color: beige;">
+        <!-- create an html page with <p> tag and a button -->
+            <p>This is a task to change my Color</p>
+            <button id="btn" class="color code">Change my color</button>
+    </div>
+    <!-- use document.getElementById() to find paragraph and use style.colorto change text-->
+    <script>
+    const btn = document.getElementById('btn');
+    const box = document.getElementById('box');
+
+    btn.addEventListener('click', function onClick(event) {
+    box.style.color = 'blue';
+    box.style.backgroundColor = 'red';
+    });
+    </script>
+</body>
+</html>
